@@ -10,7 +10,347 @@
 
 */
 
+/* ===== Базовая страница ===== */
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  font-family: var(--font-primary, sans-serif);
+  font-variation-settings: "wght" var(--weight-base, 400);
+  color: var(--color-fg, #000);
+  background-color: var(--color-bg, #fff);
+  background-image: var(--bg-pattern);
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.content-width {
+  inline-size: min(100% - 32px, var(--layout-width));
+  margin-inline: auto;
+}
+
+/* ===== Шапка ===== */
+.header {
+  display: flex;
+  justify-content: center;
+}
+
+.header__container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-block: 100px;
+  border: 2px solid var(--color-fg, #000);
+  padding: var(--header-block-padding) 16px;
+  font-family: var(--font-accent, fantasy);
+  text-align: center;
+  background-color: var(--color-bg, #fff);
+}
+
+.header__title {
+  font-size: var(--logo-font-size);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.header__subtitle {
+  font-size: var(--title-font-size);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ===== Основной контент ===== */
+.page-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-card);
+  padding-block-end: var(--gap-section);
+}
+
+.sprint-cards__list {
+  display: grid;
+  gap: var(--gap-card);
+}
+
+.sprint-card {
+  border: 2px solid var(--color-fg, #000);
+}
+
+.sprint-card__content {
+  background-color: var(--color-bg, #fff);
+}
+
+.sprint-card__title {
+  padding: 4px 10px;
+  font-size: 18px;
+  line-height: 1.22;
+  font-variation-settings: "wght" var(--weight-heavy, 785);
+}
+
+/* ===== Изображение + лейбл ===== */
+.sprint-card__image-wrapper {
+  position: relative;
+  border-block: 2px solid var(--color-fg, #000);
+  overflow: hidden;
+}
+
+.sprint-card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sprint-card__label {
+  position: absolute;
+  inset-block-start: 25px;
+  inset-inline-end: 25px;
+  opacity: 0.5;
+  font-family: var(--font-accent, fantasy);
+  font-size: 14px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow:
+          -1px 0 var(--color-outline, #fff),
+          1px 0 var(--color-outline, #fff),
+          0 -1px var(--color-outline, #fff),
+          0 1px var(--color-outline, #fff);
+  mix-blend-mode: hard-light;
+}
+
+@supports (-webkit-text-stroke: 1px #fff) or (text-stroke: 1px #fff) {
+  .sprint-card__label {
+    -webkit-text-stroke: 1px var(--color-outline, #fff);
+    text-shadow: none;
+    paint-order: stroke fill;
+  }
+}
+
+/* ===== Текст карточки ===== */
+.sprint-card__text-content {
+  display: grid;
+  gap: var(--gap-content);
+  padding: 25px;
+  line-height: 1.17;
+}
+
+.sprint-card__text {
+  font-size: 18px;
+}
+
+/* ===== Кнопки карточки ===== */
+.sprint-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  padding: 0 25px 25px 0;
+}
+
+.card__icon-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  inline-size: 39px;
+  block-size: 38px;
+  border: 2px solid transparent;
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--color-fg, #000);
+}
+
+.like-icon {
+  inline-size: 39px;
+  block-size: 36px;
+  overflow: visible;
+}
+
+/* ===== Универсальная кнопка ===== */
+.button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--color-fg, #000);
+  padding: 9px 17px;
+  overflow: hidden;
+  font-family: var(--font-accent, fantasy);
+  font-size: 14px;
+  line-height: 1;
+  background-color: var(--color-bg, #fff);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-fg, #000);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before {
+  transform: translateX(0);
+}
+
+.button:focus {
+  outline: none;
+  box-shadow: 2px 2px 0 var(--color-fg, #000);
+}
+
+.button__text {
+  position: relative;
+  z-index: 1;
+  color: var(--color-button-text, #fff);
+  mix-blend-mode: difference;
+}
+
+.button__icon {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  inline-size: 21px;
+  block-size: 21px;
+  color: var(--color-button-text, #fff);
+  fill: currentColor;
+  mix-blend-mode: difference;
+}
+
+.card__like-button {
+  min-inline-size: 130px;
+  min-block-size: 38px;
+}
+
+.save-button {
+  min-block-size: 55px;
+  padding: 15px 19px;
+}
+
+/* ===== Модальное окно ===== */
+.popup {
+  inline-size: min(357px, calc(100% - 34px));
+  border: 2px solid var(--color-fg, #000);
+  padding: 30px;
+  color: var(--color-fg, #000);
+  font-family: var(--font-accent, fantasy);
+  font-size: 14px;
+  line-height: 1.5;
+  background-color: var(--color-bg, #fff);
+}
+
+.popup:not([open]) {
+  display: none;
+}
+
+.popup[open] {
+  display: grid;
+  grid-template-columns: 39px 1fr;
+  align-items: center;
+  gap: 30px 20px;
+}
+
+.popup::backdrop {
+  background-color: rgb(0 0 0 / 75%);
+}
+
+.popup__text-open {
+  display: contents;
+}
+
+.popup__icon {
+  inline-size: 39px;
+  block-size: 39px;
+  fill: currentColor;
+}
+
+.popup__title {
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.popup__button {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  min-block-size: 38px;
+  text-transform: uppercase;
+}
+
+/* ===== Фильтры картинок ===== */
+.filter__grayscale {
+  filter: grayscale(0.7);
+}
+
+.filter__brightness {
+  filter: brightness(1.6);
+}
+
+.filter__contrast {
+  filter: contrast(2);
+}
+
+.filter__saturate {
+  filter: saturate(1.8);
+}
+
+.filter__sepia {
+  filter: sepia(0.8);
+}
+
+.filter__blur {
+  filter: blur(2px);
+}
+
+.filter__hue-rotate {
+  filter: hue-rotate(90deg);
+}
+
+.filter__mix {
+  filter: contrast(1.3) brightness(0.9) saturate(1.6);
+}
+
+/* ===== Адаптив ===== */
+@media (width <= 375px) {
+  .content-width {
+    inline-size: 100%;
+  }
+
+  .sprint-card {
+  }
+
+  .sprint-card__label {
+    inset-inline-end: 11px;
+  }
+
+  .save-button {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .button__icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
+  .popup {
+    padding-inline: 40px;
+  }
 }
